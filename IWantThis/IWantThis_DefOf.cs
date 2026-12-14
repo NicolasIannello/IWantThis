@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using Verse;
 
 namespace IWantThis
 {
@@ -8,6 +9,11 @@ namespace IWantThis
     {
         public static QuestScriptDef IWantThis_BountyQuest;
         //public static QuestScriptDef IWantThis_test;
+        public static ThingCategoryDef Artifacts;
+        public static ThingCategoryDef InertRelics;
+        public static ThingCategoryDef Books;
+        public static ThingCategoryDef ItemsMisc;
+        public static ThingCategoryDef MortarShells;
 
         static IWantThis_DefOf()
         {
