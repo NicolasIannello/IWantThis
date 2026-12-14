@@ -25,12 +25,14 @@ namespace IWantThis.UI
         private string materialName = null;
         private int bountyPrice = 0;
         private int bountyPriceCount = 0;
+        private int finalPrice = 0;
         private int count = 1;
         private int maxCount = IWantThisMod.Count;
         private string buf;
         private int goldC = 0;
         private int silverC = 0;
         private float wealth = 0;
+        private string category;
 
         public Bounty(Map map)
         {
@@ -96,12 +98,50 @@ namespace IWantThis.UI
                     bountyTarget = chosenThing;
                     bountyMaterial = null;
                     materialName = null;
-                    if (bountyTarget is ThingDef thingDef2) bountyPrice = (int)Math.Ceiling((thingDef2.BaseMarketValue * 1.75f) + (thingDef2.isTechHediff ? 500 : 0) + (thingDef2.IsMedicine ? 50 : 0));
+                    if (bountyTarget is ThingDef thingDef2)
+                    {
+                        ThingCategoryDef thingCategory = ((ThingDef)bountyTarget).FirstThingCategory;
+                        bool flag = true;
+                        do
+                        {
+                            if (thingCategory.parent == ThingCategoryDefOf.Root ||
+                                thingCategory.parent == ThingCategoryDefOf.Items ||
+                                thingCategory.parent == ThingCategoryDefOf.Manufactured)
+                                flag = false;
+                            else
+                                thingCategory = thingCategory.parent;
+                        } while (flag);
+                        category = thingCategory.LabelCap;
+                        bountyPrice = (int)Math.Ceiling((thingDef2.BaseMarketValue * 1.75f) + (thingDef2.isTechHediff ? 500 : 0) + (thingDef2.IsMedicine ? 50 : 0));
+                        if(thingCategory == ThingCategoryDefOf.Foods) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Foods);
+                        else if(thingCategory == ThingCategoryDefOf.Manufactured) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Manufactured);
+                        else if(thingCategory == ThingCategoryDefOf.ResourcesRaw) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.ResourcesRaw);
+                        else if(thingCategory == ThingCategoryDefOf.Items) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Items);
+                        else if(thingCategory == ThingCategoryDefOf.Weapons) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Weapons);
+                        else if(thingCategory == ThingCategoryDefOf.Apparel) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Apparel);
+                        else if(thingCategory == ThingCategoryDefOf.Buildings) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Buildings);
+                        else if(thingCategory == ThingCategoryDefOf.Chunks) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Chunks);
+                        else if(thingCategory == ThingCategoryDefOf.Animals) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Animals);
+                        else if(thingCategory == IWantThis_DefOf.Artifacts) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Artifacts);
+                        else if(thingCategory == IWantThis_DefOf.InertRelics) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.InertRelics);
+                        else if(thingCategory == ThingCategoryDefOf.Neurotrainers) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Neurotrainers);
+                        else if(thingCategory == ThingCategoryDefOf.Techprints) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Techprints);
+                        else if(thingCategory == ThingCategoryDefOf.BodyParts) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.BodyParts);
+                        else if(thingCategory == IWantThis_DefOf.Books) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Books);
+                        else if(thingCategory == IWantThis_DefOf.ItemsMisc) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.ItemsMisc);
+                        else if(thingCategory == ThingCategoryDefOf.Textiles) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Textiles);
+                        else if(thingCategory == ThingCategoryDefOf.Medicine) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Medicine);
+                        else if(thingCategory == ThingCategoryDefOf.Drugs) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Drugs);
+                        else if(thingCategory == IWantThis_DefOf.MortarShells) bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.MortarShells);
+                    }
                     if (bountyTarget is XenotypeDef xenoDef2)
                     {
+                        category = option3;
                         bountyPrice = (int)Math.Ceiling(700 * xenoDef2.combatPowerFactor + 20 * xenoDef2.AllGenes.Count + 300 * (xenoDef2.Archite ? 1 : 0)
                             - 100 * xenoDef2.generateWithXenogermReplicatingHediffChance - 5 * xenoDef2.factionlessGenerationWeight);
+                        bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.Xenotype);
                     }
+                    bountyPrice = (int)Math.Ceiling(bountyPrice * IWantThisMod.GenMult);
                 }, selectedOption));
             }
             listing.Gap();
@@ -154,14 +194,15 @@ namespace IWantThis.UI
             if (bountyTarget is XenotypeDef xenoDef) icon = xenoDef.Icon;
             float size2 = size * 0.35f; float posX2 = inRect.width * 0.5f - size2 / 2;
             Rect iconRect2 = new Rect(posX2, listing.GetRect(0).y + size * 0.45f, size2, size2);
-            GUI.DrawTexture(iconRect2, icon);
+            if(icon != null) GUI.DrawTexture(iconRect2, icon);
 
             if (bountyTarget != null)
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 Text.Font = GameFont.Medium;
                 Rect infoRect = new Rect(0, inRect.height - 80 - 35 - 12, inRect.width, 80f);
-                Widgets.Label(infoRect, "IWantThis.InfoBounty".Translate(IWantThisMod.EnableCap ? (IWantThisMod.Cap< bountyPriceCount ? IWantThisMod.Cap : bountyPriceCount) : bountyPriceCount, wealth, silver, gold));
+                finalPrice = IWantThisMod.EnableCap ? (IWantThisMod.Cap < bountyPriceCount ? IWantThisMod.Cap : bountyPriceCount) : bountyPriceCount;
+                Widgets.Label(infoRect, "IWantThis.InfoBounty".Translate(finalPrice, wealth, silver, category));
                 Text.Font = GameFont.Small;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
@@ -172,7 +213,7 @@ namespace IWantThis.UI
                 var slate = new Slate();
                 List<ThingDefCount> requiredShuttleItems = new List<ThingDefCount>
                 {
-                    new ThingDefCount(ThingDefOf.Silver, IWantThisMod.EnableCap ? (IWantThisMod.Cap<bountyPriceCount ? IWantThisMod.Cap : bountyPriceCount) : bountyPriceCount)
+                    new ThingDefCount(ThingDefOf.Silver, finalPrice)
                 };
                 slate.Set("requiredShuttleItems", requiredShuttleItems);
 
@@ -259,7 +300,7 @@ namespace IWantThis.UI
 
                 slate.Set("delayTicks", IWantThisMod.IntervalArrival.RandomInRange*60000);
                 slate.Set("bountyTarget", bountyTarget.LabelCap);
-                slate.Set("bountyPrice", bountyPriceCount);
+                slate.Set("bountyPrice", finalPrice);
                 slate.Set("minDays", IWantThisMod.IntervalArrival.min);
                 slate.Set("maxDays", IWantThisMod.IntervalArrival.max);
 

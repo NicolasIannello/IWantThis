@@ -6,12 +6,15 @@
 	<IWantThis.EnableAll>Show ABSOLUTELY everything under the items option (use at your own risk)</IWantThis.EnableAll>
 	<IWantThis.Cap>Bounties will not exceed specified amount</IWantThis.Cap>
     <IWantThis.IntervalArrival>Range of days before bounty hunter arrives (default {0} - {1} days)</IWantThis.IntervalArrival>
-	<IWantThis.Count>Max Stacks</IWantThis.Count>
-	<IWantThis.ResetBounty>Click to reset the (Active Bounty) validation</IWantThis.ResetBounty>
-	<!-- Comms -->
+	<IWantThis.Count>Max count</IWantThis.Count>
+    <IWantThis.SettingCount>Max stacks available to buy</IWantThis.SettingCount>
+    <IWantThis.ResetBounty>Click to reset the (Active Bounty) validation</IWantThis.ResetBounty>
+    <IWantThis.GenMult>General price multiplier: {0}</IWantThis.GenMult>
+    <IWantThis.Mult>{0} multiplier: {1}</IWantThis.Mult>
+    <!-- Comms -->
     <IWantThis.PlaceBounty>Place a bounty {0}</IWantThis.PlaceBounty>
     <IWantThis.Select>Select {0}</IWantThis.Select>
-    <IWantThis.InfoBounty>The bounty will cost ${0}, you currently have ${1} worth of {2} <!--and {3}--></IWantThis.InfoBounty>
+    <IWantThis.InfoBounty>The bounty will cost ${0}, you currently have ${1} worth of {2}. (Category: {3})</IWantThis.InfoBounty>
     <IWantThis.ConfirmBounty>Confirm bounty</IWantThis.ConfirmBounty>
     <IWantThis.BountyActive>Bounty Active</IWantThis.BountyActive>
     <IWantThis.Blacklisted>(Blacklisted for {0} days)</IWantThis.Blacklisted>
