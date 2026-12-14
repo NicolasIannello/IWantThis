@@ -6,6 +6,7 @@
 	<IWantThis.EnableAll>Show ABSOLUTELY everything under the items option (use at your own risk)</IWantThis.EnableAll>
 	<IWantThis.Cap>Bounties will not exceed specified amount</IWantThis.Cap>
     <IWantThis.IntervalArrival>Range of days before bounty hunter arrives (default {0} - {1} days)</IWantThis.IntervalArrival>
+    <IWantThis.IntervalWait>Range of hours before bounty shuttle leaves (default {0} - {1} hours)</IWantThis.IntervalWait>
 	<IWantThis.Count>Max count</IWantThis.Count>
     <IWantThis.SettingCount>Max stacks available to buy</IWantThis.SettingCount>
     <IWantThis.ResetBounty>Click to reset the (Active Bounty) validation</IWantThis.ResetBounty>

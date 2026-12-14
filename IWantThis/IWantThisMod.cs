@@ -24,6 +24,7 @@ namespace IWantThis
         }
 
         public static IntRange IntervalArrival => Instance.Settings.IntervalArrival;
+        public static IntRange IntervalWait => Instance.Settings.IntervalWait;
         public static bool EnableCap => Instance.Settings.EnableCap;
         public static int Cap => Instance.Settings.Cap;
         public static int Count => Instance.Settings.Count;
@@ -61,7 +62,7 @@ namespace IWantThis
             base.DoSettingsWindowContents(inRect);
 
             Rect scrollRect = new Rect(inRect.x, inRect.y, inRect.width, inRect.height);
-            Rect viewRect = new Rect(0f, 0f, inRect.width-20, inRect.height+750);
+            Rect viewRect = new Rect(0f, 0f, inRect.width-20, inRect.height+900);
             Widgets.BeginScrollView(scrollRect, ref scrollPosition, viewRect);
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(viewRect);
@@ -78,6 +79,10 @@ namespace IWantThis
             listing.IntRange(ref Settings.IntervalArrival, 1, 30);
             listing.Gap();
 
+            listing.Label("IWantThis.IntervalWait".Translate(8, 12));
+            listing.IntRange(ref Settings.IntervalWait, 5, 48);
+            listing.Gap();
+            
             listing.Label("IWantThis.SettingCount".Translate());
             listing.IntEntry(ref Settings.Count, ref bufCount, 1);
             listing.Gap();
@@ -157,6 +162,7 @@ namespace IWantThis
                 Settings.EnableCap = false;
                 Settings.Cap = 30000;
                 Settings.IntervalArrival = new IntRange(2, 10);
+                Settings.IntervalWait = new IntRange(8, 12);
                 Settings.Count = 3;
                 buf = "30000";
                 bufCount = "3";
@@ -199,6 +205,7 @@ namespace IWantThis
     public class IWantThisSettings : ModSettings
     {
         public IntRange IntervalArrival = new IntRange(2, 10);
+        public IntRange IntervalWait = new IntRange(8, 12);
         public bool EnableCap = false;
         public int Cap = 30000;
         public int Count = 3;
@@ -230,6 +237,7 @@ namespace IWantThis
         {
             base.ExposeData();
             Scribe_Values.Look(ref IntervalArrival, nameof(IntervalArrival), new IntRange(2, 10));
+            Scribe_Values.Look(ref IntervalWait, nameof(IntervalWait), new IntRange(8, 12));
             Scribe_Values.Look(ref EnableCap, nameof(EnableCap), false);
             Scribe_Values.Look(ref Cap, nameof(Cap), 30000);
             Scribe_Values.Look(ref Count, nameof(Count), 3);

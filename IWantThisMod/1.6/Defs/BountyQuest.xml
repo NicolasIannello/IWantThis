@@ -34,7 +34,7 @@
                             <li Class="QuestNode_SubScript">
                                 <def>Util_TransportShip_Pickup</def>
                                 <parms>
-                                    <leaveDelayTicks>15000</leaveDelayTicks>
+                                    <leaveDelayTicks>$waitTicks</leaveDelayTicks>
                                     <requiredItems>$requiredShuttleItems</requiredItems>
                                     <leaveImmediatelyWhenSatisfied>true</leaveImmediatelyWhenSatisfied>
                                 </parms>
@@ -42,7 +42,7 @@
 
                             <li Class="QuestNode_Delay">
                                 <isQuestTimeout>true</isQuestTimeout>
-                                <delayTicks>15000</delayTicks>
+                                <delayTicks>$waitTicks</delayTicks>
                             </li>
 
                             <li Class="QuestNode_Letter">

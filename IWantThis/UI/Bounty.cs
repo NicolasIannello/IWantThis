@@ -303,6 +303,7 @@ namespace IWantThis.UI
                 slate.Set("bountyPrice", finalPrice);
                 slate.Set("minDays", IWantThisMod.IntervalArrival.min);
                 slate.Set("maxDays", IWantThisMod.IntervalArrival.max);
+                slate.Set("waitTicks", IWantThisMod.IntervalWait.RandomInRange * 2500);
 
                 bool failDestroyed = (WorldComponent_IWantThis.Instance.Reputation + WorldComponent_IWantThis.Instance.ReputationDestroyed) < -4;
                 slate.Set("failDestroyed", failDestroyed);
